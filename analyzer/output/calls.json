@@ -1,0 +1,1171 @@
+[
+  {
+    "caller_filename": "app.py",
+    "caller_function": "global",
+    "caller_class": null,
+    "callee_name": "sys.path.append",
+    "lineno": 7
+  },
+  {
+    "caller_filename": "app.py",
+    "caller_function": "global",
+    "caller_class": null,
+    "callee_name": "str",
+    "lineno": 7
+  },
+  {
+    "caller_filename": "app.py",
+    "caller_function": "global",
+    "caller_class": null,
+    "callee_name": "resolve",
+    "lineno": 7
+  },
+  {
+    "caller_filename": "app.py",
+    "caller_function": "global",
+    "caller_class": null,
+    "callee_name": "Path",
+    "lineno": 7
+  },
+  {
+    "caller_filename": "app.py",
+    "caller_function": "global",
+    "caller_class": null,
+    "callee_name": "Console",
+    "lineno": 19
+  },
+  {
+    "caller_filename": "app.py",
+    "caller_function": "run_analysis",
+    "caller_class": null,
+    "callee_name": "console.print",
+    "lineno": 22
+  },
+  {
+    "caller_filename": "app.py",
+    "caller_function": "run_analysis",
+    "caller_class": null,
+    "callee_name": "CodebaseAnalyzer",
+    "lineno": 25
+  },
+  {
+    "caller_filename": "app.py",
+    "caller_function": "run_analysis",
+    "caller_class": null,
+    "callee_name": "analyzer.analyze",
+    "lineno": 26
+  },
+  {
+    "caller_filename": "app.py",
+    "caller_function": "run_analysis",
+    "caller_class": null,
+    "callee_name": "console.print",
+    "lineno": 27
+  },
+  {
+    "caller_filename": "app.py",
+    "caller_function": "run_analysis",
+    "caller_class": null,
+    "callee_name": "SemanticChunker",
+    "lineno": 30
+  },
+  {
+    "caller_filename": "app.py",
+    "caller_function": "run_analysis",
+    "caller_class": null,
+    "callee_name": "chunker.load_data",
+    "lineno": 31
+  },
+  {
+    "caller_filename": "app.py",
+    "caller_function": "run_analysis",
+    "caller_class": null,
+    "callee_name": "chunker.create_chunks",
+    "lineno": 32
+  },
+  {
+    "caller_filename": "app.py",
+    "caller_function": "run_analysis",
+    "caller_class": null,
+    "callee_name": "console.print",
+    "lineno": 33
+  },
+  {
+    "caller_filename": "app.py",
+    "caller_function": "run_analysis",
+    "caller_class": null,
+    "callee_name": "len",
+    "lineno": 33
+  },
+  {
+    "caller_filename": "app.py",
+    "caller_function": "run_analysis",
+    "caller_class": null,
+    "callee_name": "VectorStore",
+    "lineno": 37
+  },
+  {
+    "caller_filename": "app.py",
+    "caller_function": "run_analysis",
+    "caller_class": null,
+    "callee_name": "store.create_index",
+    "lineno": 38
+  },
+  {
+    "caller_filename": "app.py",
+    "caller_function": "run_analysis",
+    "caller_class": null,
+    "callee_name": "console.print",
+    "lineno": 39
+  },
+  {
+    "caller_filename": "app.py",
+    "caller_function": "run_analysis",
+    "caller_class": null,
+    "callee_name": "console.print",
+    "lineno": 41
+  },
+  {
+    "caller_filename": "app.py",
+    "caller_function": "interactive_chat",
+    "caller_class": null,
+    "callee_name": "console.print",
+    "lineno": 44
+  },
+  {
+    "caller_filename": "app.py",
+    "caller_function": "interactive_chat",
+    "caller_class": null,
+    "callee_name": "Panel.fit",
+    "lineno": 44
+  },
+  {
+    "caller_filename": "app.py",
+    "caller_function": "interactive_chat",
+    "caller_class": null,
+    "callee_name": "RAGQueryEngine",
+    "lineno": 45
+  },
+  {
+    "caller_filename": "app.py",
+    "caller_function": "interactive_chat",
+    "caller_class": null,
+    "callee_name": "console.input",
+    "lineno": 49
+  },
+  {
+    "caller_filename": "app.py",
+    "caller_function": "interactive_chat",
+    "caller_class": null,
+    "callee_name": "question.lower",
+    "lineno": 50
+  },
+  {
+    "caller_filename": "app.py",
+    "caller_function": "interactive_chat",
+    "caller_class": null,
+    "callee_name": "console.status",
+    "lineno": 53
+  },
+  {
+    "caller_filename": "app.py",
+    "caller_function": "interactive_chat",
+    "caller_class": null,
+    "callee_name": "engine.query",
+    "lineno": 54
+  },
+  {
+    "caller_filename": "app.py",
+    "caller_function": "interactive_chat",
+    "caller_class": null,
+    "callee_name": "console.print",
+    "lineno": 56
+  },
+  {
+    "caller_filename": "app.py",
+    "caller_function": "interactive_chat",
+    "caller_class": null,
+    "callee_name": "console.print",
+    "lineno": 57
+  },
+  {
+    "caller_filename": "app.py",
+    "caller_function": "interactive_chat",
+    "caller_class": null,
+    "callee_name": "Markdown",
+    "lineno": 57
+  },
+  {
+    "caller_filename": "app.py",
+    "caller_function": "interactive_chat",
+    "caller_class": null,
+    "callee_name": "console.print",
+    "lineno": 62
+  },
+  {
+    "caller_filename": "app.py",
+    "caller_function": "main",
+    "caller_class": null,
+    "callee_name": "argparse.ArgumentParser",
+    "lineno": 65
+  },
+  {
+    "caller_filename": "app.py",
+    "caller_function": "main",
+    "caller_class": null,
+    "callee_name": "parser.add_argument",
+    "lineno": 66
+  },
+  {
+    "caller_filename": "app.py",
+    "caller_function": "main",
+    "caller_class": null,
+    "callee_name": "parser.add_argument",
+    "lineno": 67
+  },
+  {
+    "caller_filename": "app.py",
+    "caller_function": "main",
+    "caller_class": null,
+    "callee_name": "parser.parse_args",
+    "lineno": 69
+  },
+  {
+    "caller_filename": "app.py",
+    "caller_function": "main",
+    "caller_class": null,
+    "callee_name": "run_analysis",
+    "lineno": 72
+  },
+  {
+    "caller_filename": "app.py",
+    "caller_function": "main",
+    "caller_class": null,
+    "callee_name": "RAGQueryEngine",
+    "lineno": 74
+  },
+  {
+    "caller_filename": "app.py",
+    "caller_function": "main",
+    "caller_class": null,
+    "callee_name": "engine.query",
+    "lineno": 75
+  },
+  {
+    "caller_filename": "app.py",
+    "caller_function": "main",
+    "caller_class": null,
+    "callee_name": "console.print",
+    "lineno": 76
+  },
+  {
+    "caller_filename": "app.py",
+    "caller_function": "main",
+    "caller_class": null,
+    "callee_name": "Markdown",
+    "lineno": 76
+  },
+  {
+    "caller_filename": "app.py",
+    "caller_function": "main",
+    "caller_class": null,
+    "callee_name": "interactive_chat",
+    "lineno": 78
+  },
+  {
+    "caller_filename": "app.py",
+    "caller_function": "global",
+    "caller_class": null,
+    "callee_name": "main",
+    "lineno": 81
+  },
+  {
+    "caller_filename": "config.py",
+    "caller_function": "global",
+    "caller_class": null,
+    "callee_name": "resolve",
+    "lineno": 5
+  },
+  {
+    "caller_filename": "config.py",
+    "caller_function": "global",
+    "caller_class": null,
+    "callee_name": "Path",
+    "lineno": 5
+  },
+  {
+    "caller_filename": "config.py",
+    "caller_function": "global",
+    "caller_class": null,
+    "callee_name": "os.getenv",
+    "lineno": 26
+  },
+  {
+    "caller_filename": "analyzer\\analyzer.py",
+    "caller_function": "global",
+    "caller_class": null,
+    "callee_name": "logging.basicConfig",
+    "lineno": 20
+  },
+  {
+    "caller_filename": "analyzer\\analyzer.py",
+    "caller_function": "global",
+    "caller_class": null,
+    "callee_name": "logging.getLogger",
+    "lineno": 21
+  },
+  {
+    "caller_filename": "analyzer\\analyzer.py",
+    "caller_function": "__init__",
+    "caller_class": "CodebaseAnalyzer",
+    "callee_name": "Path",
+    "lineno": 25
+  },
+  {
+    "caller_filename": "analyzer\\analyzer.py",
+    "caller_function": "analyze",
+    "caller_class": "CodebaseAnalyzer",
+    "callee_name": "logger.info",
+    "lineno": 31
+  },
+  {
+    "caller_filename": "analyzer\\analyzer.py",
+    "caller_function": "analyze",
+    "caller_class": "CodebaseAnalyzer",
+    "callee_name": "os.walk",
+    "lineno": 33
+  },
+  {
+    "caller_filename": "analyzer\\analyzer.py",
+    "caller_function": "analyze",
+    "caller_class": "CodebaseAnalyzer",
+    "callee_name": "file.endswith",
+    "lineno": 38
+  },
+  {
+    "caller_filename": "analyzer\\analyzer.py",
+    "caller_function": "analyze",
+    "caller_class": "CodebaseAnalyzer",
+    "callee_name": "Path",
+    "lineno": 39
+  },
+  {
+    "caller_filename": "analyzer\\analyzer.py",
+    "caller_function": "analyze",
+    "caller_class": "CodebaseAnalyzer",
+    "callee_name": "self._analyze_file",
+    "lineno": 40
+  },
+  {
+    "caller_filename": "analyzer\\analyzer.py",
+    "caller_function": "analyze",
+    "caller_class": "CodebaseAnalyzer",
+    "callee_name": "self._save_results",
+    "lineno": 42
+  },
+  {
+    "caller_filename": "analyzer\\analyzer.py",
+    "caller_function": "analyze",
+    "caller_class": "CodebaseAnalyzer",
+    "callee_name": "logger.info",
+    "lineno": 43
+  },
+  {
+    "caller_filename": "analyzer\\analyzer.py",
+    "caller_function": "_analyze_file",
+    "caller_class": "CodebaseAnalyzer",
+    "callee_name": "open",
+    "lineno": 47
+  },
+  {
+    "caller_filename": "analyzer\\analyzer.py",
+    "caller_function": "_analyze_file",
+    "caller_class": "CodebaseAnalyzer",
+    "callee_name": "f.read",
+    "lineno": 48
+  },
+  {
+    "caller_filename": "analyzer\\analyzer.py",
+    "caller_function": "_analyze_file",
+    "caller_class": "CodebaseAnalyzer",
+    "callee_name": "ast.parse",
+    "lineno": 50
+  },
+  {
+    "caller_filename": "analyzer\\analyzer.py",
+    "caller_function": "_analyze_file",
+    "caller_class": "CodebaseAnalyzer",
+    "callee_name": "str",
+    "lineno": 51
+  },
+  {
+    "caller_filename": "analyzer\\analyzer.py",
+    "caller_function": "_analyze_file",
+    "caller_class": "CodebaseAnalyzer",
+    "callee_name": "file_path.relative_to",
+    "lineno": 51
+  },
+  {
+    "caller_filename": "analyzer\\analyzer.py",
+    "caller_function": "_analyze_file",
+    "caller_class": "CodebaseAnalyzer",
+    "callee_name": "SourceCodeExtractor",
+    "lineno": 54
+  },
+  {
+    "caller_filename": "analyzer\\analyzer.py",
+    "caller_function": "_analyze_file",
+    "caller_class": "CodebaseAnalyzer",
+    "callee_name": "extractor.visit",
+    "lineno": 55
+  },
+  {
+    "caller_filename": "analyzer\\analyzer.py",
+    "caller_function": "_analyze_file",
+    "caller_class": "CodebaseAnalyzer",
+    "callee_name": "self.functions.extend",
+    "lineno": 56
+  },
+  {
+    "caller_filename": "analyzer\\analyzer.py",
+    "caller_function": "_analyze_file",
+    "caller_class": "CodebaseAnalyzer",
+    "callee_name": "self.classes.extend",
+    "lineno": 57
+  },
+  {
+    "caller_filename": "analyzer\\analyzer.py",
+    "caller_function": "_analyze_file",
+    "caller_class": "CodebaseAnalyzer",
+    "callee_name": "CallExtractor",
+    "lineno": 60
+  },
+  {
+    "caller_filename": "analyzer\\analyzer.py",
+    "caller_function": "_analyze_file",
+    "caller_class": "CodebaseAnalyzer",
+    "callee_name": "relationship_extractor.visit",
+    "lineno": 61
+  },
+  {
+    "caller_filename": "analyzer\\analyzer.py",
+    "caller_function": "_analyze_file",
+    "caller_class": "CodebaseAnalyzer",
+    "callee_name": "self.calls.extend",
+    "lineno": 62
+  },
+  {
+    "caller_filename": "analyzer\\analyzer.py",
+    "caller_function": "_analyze_file",
+    "caller_class": "CodebaseAnalyzer",
+    "callee_name": "logger.error",
+    "lineno": 65
+  },
+  {
+    "caller_filename": "analyzer\\analyzer.py",
+    "caller_function": "_save_results",
+    "caller_class": "CodebaseAnalyzer",
+    "callee_name": "OUTPUT_DIR.mkdir",
+    "lineno": 68
+  },
+  {
+    "caller_filename": "analyzer\\analyzer.py",
+    "caller_function": "_save_results",
+    "caller_class": "CodebaseAnalyzer",
+    "callee_name": "open",
+    "lineno": 70
+  },
+  {
+    "caller_filename": "analyzer\\analyzer.py",
+    "caller_function": "_save_results",
+    "caller_class": "CodebaseAnalyzer",
+    "callee_name": "json.dump",
+    "lineno": 71
+  },
+  {
+    "caller_filename": "analyzer\\analyzer.py",
+    "caller_function": "_save_results",
+    "caller_class": "CodebaseAnalyzer",
+    "callee_name": "open",
+    "lineno": 73
+  },
+  {
+    "caller_filename": "analyzer\\analyzer.py",
+    "caller_function": "_save_results",
+    "caller_class": "CodebaseAnalyzer",
+    "callee_name": "json.dump",
+    "lineno": 74
+  },
+  {
+    "caller_filename": "analyzer\\analyzer.py",
+    "caller_function": "_save_results",
+    "caller_class": "CodebaseAnalyzer",
+    "callee_name": "open",
+    "lineno": 76
+  },
+  {
+    "caller_filename": "analyzer\\analyzer.py",
+    "caller_function": "_save_results",
+    "caller_class": "CodebaseAnalyzer",
+    "callee_name": "json.dump",
+    "lineno": 77
+  },
+  {
+    "caller_filename": "analyzer\\analyzer.py",
+    "caller_function": "global",
+    "caller_class": null,
+    "callee_name": "CodebaseAnalyzer",
+    "lineno": 81
+  },
+  {
+    "caller_filename": "analyzer\\analyzer.py",
+    "caller_function": "global",
+    "caller_class": null,
+    "callee_name": "os.getcwd",
+    "lineno": 81
+  },
+  {
+    "caller_filename": "analyzer\\analyzer.py",
+    "caller_function": "global",
+    "caller_class": null,
+    "callee_name": "analyzer.analyze",
+    "lineno": 82
+  },
+  {
+    "caller_filename": "analyzer\\extractor.py",
+    "caller_function": "visit_FunctionDef",
+    "caller_class": "CodeExtractor",
+    "callee_name": "ast.get_docstring",
+    "lineno": 16
+  },
+  {
+    "caller_filename": "analyzer\\extractor.py",
+    "caller_function": "visit_FunctionDef",
+    "caller_class": "CodeExtractor",
+    "callee_name": "self._get_source_segment",
+    "lineno": 29
+  },
+  {
+    "caller_filename": "analyzer\\extractor.py",
+    "caller_function": "visit_FunctionDef",
+    "caller_class": "CodeExtractor",
+    "callee_name": "self.functions.append",
+    "lineno": 32
+  },
+  {
+    "caller_filename": "analyzer\\extractor.py",
+    "caller_function": "visit_FunctionDef",
+    "caller_class": "CodeExtractor",
+    "callee_name": "self.generic_visit",
+    "lineno": 35
+  },
+  {
+    "caller_filename": "analyzer\\extractor.py",
+    "caller_function": "visit_ClassDef",
+    "caller_class": "CodeExtractor",
+    "callee_name": "ast.get_docstring",
+    "lineno": 41
+  },
+  {
+    "caller_filename": "analyzer\\extractor.py",
+    "caller_function": "visit_ClassDef",
+    "caller_class": "CodeExtractor",
+    "callee_name": "isinstance",
+    "lineno": 42
+  },
+  {
+    "caller_filename": "analyzer\\extractor.py",
+    "caller_function": "visit_ClassDef",
+    "caller_class": "CodeExtractor",
+    "callee_name": "self._get_source_segment",
+    "lineno": 51
+  },
+  {
+    "caller_filename": "analyzer\\extractor.py",
+    "caller_function": "visit_ClassDef",
+    "caller_class": "CodeExtractor",
+    "callee_name": "self.classes.append",
+    "lineno": 54
+  },
+  {
+    "caller_filename": "analyzer\\extractor.py",
+    "caller_function": "visit_ClassDef",
+    "caller_class": "CodeExtractor",
+    "callee_name": "self.generic_visit",
+    "lineno": 56
+  },
+  {
+    "caller_filename": "analyzer\\extractor.py",
+    "caller_function": "__init__",
+    "caller_class": "SourceCodeExtractor",
+    "callee_name": "__init__",
+    "lineno": 68
+  },
+  {
+    "caller_filename": "analyzer\\extractor.py",
+    "caller_function": "__init__",
+    "caller_class": "SourceCodeExtractor",
+    "callee_name": "super",
+    "lineno": 68
+  },
+  {
+    "caller_filename": "analyzer\\extractor.py",
+    "caller_function": "__init__",
+    "caller_class": "SourceCodeExtractor",
+    "callee_name": "source_code.splitlines",
+    "lineno": 69
+  },
+  {
+    "caller_filename": "analyzer\\extractor.py",
+    "caller_function": "_get_source_segment",
+    "caller_class": "SourceCodeExtractor",
+    "callee_name": "join",
+    "lineno": 76
+  },
+  {
+    "caller_filename": "analyzer\\relationships.py",
+    "caller_function": "visit_FunctionDef",
+    "caller_class": "CallExtractor",
+    "callee_name": "self.generic_visit",
+    "lineno": 14
+  },
+  {
+    "caller_filename": "analyzer\\relationships.py",
+    "caller_function": "visit_ClassDef",
+    "caller_class": "CallExtractor",
+    "callee_name": "self.generic_visit",
+    "lineno": 20
+  },
+  {
+    "caller_filename": "analyzer\\relationships.py",
+    "caller_function": "visit_Call",
+    "caller_class": "CallExtractor",
+    "callee_name": "self._get_callee_name",
+    "lineno": 24
+  },
+  {
+    "caller_filename": "analyzer\\relationships.py",
+    "caller_function": "visit_Call",
+    "caller_class": "CallExtractor",
+    "callee_name": "self.calls.append",
+    "lineno": 34
+  },
+  {
+    "caller_filename": "analyzer\\relationships.py",
+    "caller_function": "visit_Call",
+    "caller_class": "CallExtractor",
+    "callee_name": "self.generic_visit",
+    "lineno": 36
+  },
+  {
+    "caller_filename": "analyzer\\relationships.py",
+    "caller_function": "_get_callee_name",
+    "caller_class": "CallExtractor",
+    "callee_name": "isinstance",
+    "lineno": 39
+  },
+  {
+    "caller_filename": "analyzer\\relationships.py",
+    "caller_function": "_get_callee_name",
+    "caller_class": "CallExtractor",
+    "callee_name": "isinstance",
+    "lineno": 41
+  },
+  {
+    "caller_filename": "analyzer\\relationships.py",
+    "caller_function": "_get_callee_name",
+    "caller_class": "CallExtractor",
+    "callee_name": "self._get_callee_name",
+    "lineno": 43
+  },
+  {
+    "caller_filename": "rag\\chunker.py",
+    "caller_function": "load_data",
+    "caller_class": "SemanticChunker",
+    "callee_name": "self._load_json",
+    "lineno": 10
+  },
+  {
+    "caller_filename": "rag\\chunker.py",
+    "caller_function": "load_data",
+    "caller_class": "SemanticChunker",
+    "callee_name": "self._load_json",
+    "lineno": 11
+  },
+  {
+    "caller_filename": "rag\\chunker.py",
+    "caller_function": "_load_json",
+    "caller_class": "SemanticChunker",
+    "callee_name": "open",
+    "lineno": 15
+  },
+  {
+    "caller_filename": "rag\\chunker.py",
+    "caller_function": "_load_json",
+    "caller_class": "SemanticChunker",
+    "callee_name": "json.load",
+    "lineno": 16
+  },
+  {
+    "caller_filename": "rag\\chunker.py",
+    "caller_function": "create_chunks",
+    "caller_class": "SemanticChunker",
+    "callee_name": "self.chunks.append",
+    "lineno": 32
+  },
+  {
+    "caller_filename": "rag\\chunker.py",
+    "caller_function": "create_chunks",
+    "caller_class": "SemanticChunker",
+    "callee_name": "join",
+    "lineno": 48
+  },
+  {
+    "caller_filename": "rag\\chunker.py",
+    "caller_function": "create_chunks",
+    "caller_class": "SemanticChunker",
+    "callee_name": "self.chunks.append",
+    "lineno": 52
+  },
+  {
+    "caller_filename": "rag\\rag_query.py",
+    "caller_function": "__init__",
+    "caller_class": "RAGQueryEngine",
+    "callee_name": "CodeRetriever",
+    "lineno": 15
+  },
+  {
+    "caller_filename": "rag\\rag_query.py",
+    "caller_function": "__init__",
+    "caller_class": "RAGQueryEngine",
+    "callee_name": "OpenAI",
+    "lineno": 17
+  },
+  {
+    "caller_filename": "rag\\rag_query.py",
+    "caller_function": "query",
+    "caller_class": "RAGQueryEngine",
+    "callee_name": "self.retriever.retrieve",
+    "lineno": 23
+  },
+  {
+    "caller_filename": "rag\\rag_query.py",
+    "caller_function": "query",
+    "caller_class": "RAGQueryEngine",
+    "callee_name": "join",
+    "lineno": 26
+  },
+  {
+    "caller_filename": "rag\\rag_query.py",
+    "caller_function": "query",
+    "caller_class": "RAGQueryEngine",
+    "callee_name": "self.client.chat.completions.create",
+    "lineno": 42
+  },
+  {
+    "caller_filename": "rag\\rag_query.py",
+    "caller_function": "query",
+    "caller_class": "RAGQueryEngine",
+    "callee_name": "self._mock_llm_response",
+    "lineno": 54
+  },
+  {
+    "caller_filename": "rag\\rag_query.py",
+    "caller_function": "_mock_llm_response",
+    "caller_class": "RAGQueryEngine",
+    "callee_name": "response.append",
+    "lineno": 67
+  },
+  {
+    "caller_filename": "rag\\rag_query.py",
+    "caller_function": "_mock_llm_response",
+    "caller_class": "RAGQueryEngine",
+    "callee_name": "response.append",
+    "lineno": 69
+  },
+  {
+    "caller_filename": "rag\\rag_query.py",
+    "caller_function": "_mock_llm_response",
+    "caller_class": "RAGQueryEngine",
+    "callee_name": "response.append",
+    "lineno": 70
+  },
+  {
+    "caller_filename": "rag\\rag_query.py",
+    "caller_function": "_mock_llm_response",
+    "caller_class": "RAGQueryEngine",
+    "callee_name": "response.append",
+    "lineno": 71
+  },
+  {
+    "caller_filename": "rag\\rag_query.py",
+    "caller_function": "_mock_llm_response",
+    "caller_class": "RAGQueryEngine",
+    "callee_name": "response.append",
+    "lineno": 72
+  },
+  {
+    "caller_filename": "rag\\rag_query.py",
+    "caller_function": "_mock_llm_response",
+    "caller_class": "RAGQueryEngine",
+    "callee_name": "join",
+    "lineno": 74
+  },
+  {
+    "caller_filename": "rag\\retriever.py",
+    "caller_function": "__init__",
+    "caller_class": "CodeRetriever",
+    "callee_name": "VectorStore",
+    "lineno": 6
+  },
+  {
+    "caller_filename": "rag\\retriever.py",
+    "caller_function": "__init__",
+    "caller_class": "CodeRetriever",
+    "callee_name": "self.vector_store.load",
+    "lineno": 7
+  },
+  {
+    "caller_filename": "rag\\retriever.py",
+    "caller_function": "__init__",
+    "caller_class": "CodeRetriever",
+    "callee_name": "print",
+    "lineno": 9
+  },
+  {
+    "caller_filename": "rag\\retriever.py",
+    "caller_function": "retrieve",
+    "caller_class": "CodeRetriever",
+    "callee_name": "self.vector_store.search",
+    "lineno": 12
+  },
+  {
+    "caller_filename": "rag\\vector_store.py",
+    "caller_function": "__init__",
+    "caller_class": "VectorStore",
+    "callee_name": "SentenceTransformer",
+    "lineno": 14
+  },
+  {
+    "caller_filename": "rag\\vector_store.py",
+    "caller_function": "__init__",
+    "caller_class": "VectorStore",
+    "callee_name": "VECTOR_DB_DIR.exists",
+    "lineno": 18
+  },
+  {
+    "caller_filename": "rag\\vector_store.py",
+    "caller_function": "__init__",
+    "caller_class": "VectorStore",
+    "callee_name": "VECTOR_DB_DIR.mkdir",
+    "lineno": 19
+  },
+  {
+    "caller_filename": "rag\\vector_store.py",
+    "caller_function": "create_index",
+    "caller_class": "VectorStore",
+    "callee_name": "self.model.encode",
+    "lineno": 25
+  },
+  {
+    "caller_filename": "rag\\vector_store.py",
+    "caller_function": "create_index",
+    "caller_class": "VectorStore",
+    "callee_name": "faiss.IndexFlatL2",
+    "lineno": 28
+  },
+  {
+    "caller_filename": "rag\\vector_store.py",
+    "caller_function": "create_index",
+    "caller_class": "VectorStore",
+    "callee_name": "self.index.add",
+    "lineno": 29
+  },
+  {
+    "caller_filename": "rag\\vector_store.py",
+    "caller_function": "create_index",
+    "caller_class": "VectorStore",
+    "callee_name": "astype",
+    "lineno": 29
+  },
+  {
+    "caller_filename": "rag\\vector_store.py",
+    "caller_function": "create_index",
+    "caller_class": "VectorStore",
+    "callee_name": "np.array",
+    "lineno": 29
+  },
+  {
+    "caller_filename": "rag\\vector_store.py",
+    "caller_function": "create_index",
+    "caller_class": "VectorStore",
+    "callee_name": "self.save",
+    "lineno": 31
+  },
+  {
+    "caller_filename": "rag\\vector_store.py",
+    "caller_function": "save",
+    "caller_class": "VectorStore",
+    "callee_name": "faiss.write_index",
+    "lineno": 34
+  },
+  {
+    "caller_filename": "rag\\vector_store.py",
+    "caller_function": "save",
+    "caller_class": "VectorStore",
+    "callee_name": "str",
+    "lineno": 34
+  },
+  {
+    "caller_filename": "rag\\vector_store.py",
+    "caller_function": "save",
+    "caller_class": "VectorStore",
+    "callee_name": "open",
+    "lineno": 35
+  },
+  {
+    "caller_filename": "rag\\vector_store.py",
+    "caller_function": "save",
+    "caller_class": "VectorStore",
+    "callee_name": "pickle.dump",
+    "lineno": 36
+  },
+  {
+    "caller_filename": "rag\\vector_store.py",
+    "caller_function": "load",
+    "caller_class": "VectorStore",
+    "callee_name": "FAISS_INDEX_FILE.exists",
+    "lineno": 39
+  },
+  {
+    "caller_filename": "rag\\vector_store.py",
+    "caller_function": "load",
+    "caller_class": "VectorStore",
+    "callee_name": "METADATA_FILE.exists",
+    "lineno": 39
+  },
+  {
+    "caller_filename": "rag\\vector_store.py",
+    "caller_function": "load",
+    "caller_class": "VectorStore",
+    "callee_name": "faiss.read_index",
+    "lineno": 40
+  },
+  {
+    "caller_filename": "rag\\vector_store.py",
+    "caller_function": "load",
+    "caller_class": "VectorStore",
+    "callee_name": "str",
+    "lineno": 40
+  },
+  {
+    "caller_filename": "rag\\vector_store.py",
+    "caller_function": "load",
+    "caller_class": "VectorStore",
+    "callee_name": "open",
+    "lineno": 41
+  },
+  {
+    "caller_filename": "rag\\vector_store.py",
+    "caller_function": "load",
+    "caller_class": "VectorStore",
+    "callee_name": "pickle.load",
+    "lineno": 42
+  },
+  {
+    "caller_filename": "rag\\vector_store.py",
+    "caller_function": "search",
+    "caller_class": "VectorStore",
+    "callee_name": "Exception",
+    "lineno": 48
+  },
+  {
+    "caller_filename": "rag\\vector_store.py",
+    "caller_function": "search",
+    "caller_class": "VectorStore",
+    "callee_name": "self.model.encode",
+    "lineno": 50
+  },
+  {
+    "caller_filename": "rag\\vector_store.py",
+    "caller_function": "search",
+    "caller_class": "VectorStore",
+    "callee_name": "self.index.search",
+    "lineno": 51
+  },
+  {
+    "caller_filename": "rag\\vector_store.py",
+    "caller_function": "search",
+    "caller_class": "VectorStore",
+    "callee_name": "astype",
+    "lineno": 51
+  },
+  {
+    "caller_filename": "rag\\vector_store.py",
+    "caller_function": "search",
+    "caller_class": "VectorStore",
+    "callee_name": "np.array",
+    "lineno": 51
+  },
+  {
+    "caller_filename": "rag\\vector_store.py",
+    "caller_function": "search",
+    "caller_class": "VectorStore",
+    "callee_name": "enumerate",
+    "lineno": 54
+  },
+  {
+    "caller_filename": "rag\\vector_store.py",
+    "caller_function": "search",
+    "caller_class": "VectorStore",
+    "callee_name": "len",
+    "lineno": 55
+  },
+  {
+    "caller_filename": "rag\\vector_store.py",
+    "caller_function": "search",
+    "caller_class": "VectorStore",
+    "callee_name": "copy",
+    "lineno": 56
+  },
+  {
+    "caller_filename": "rag\\vector_store.py",
+    "caller_function": "search",
+    "caller_class": "VectorStore",
+    "callee_name": "float",
+    "lineno": 57
+  },
+  {
+    "caller_filename": "rag\\vector_store.py",
+    "caller_function": "search",
+    "caller_class": "VectorStore",
+    "callee_name": "results.append",
+    "lineno": 58
+  },
+  {
+    "caller_filename": "tools\\business_rules.py",
+    "caller_function": "__init__",
+    "caller_class": "BusinessRuleExtractor",
+    "callee_name": "self._load_functions",
+    "lineno": 7
+  },
+  {
+    "caller_filename": "tools\\business_rules.py",
+    "caller_function": "_load_functions",
+    "caller_class": "BusinessRuleExtractor",
+    "callee_name": "open",
+    "lineno": 11
+  },
+  {
+    "caller_filename": "tools\\business_rules.py",
+    "caller_function": "_load_functions",
+    "caller_class": "BusinessRuleExtractor",
+    "callee_name": "json.load",
+    "lineno": 12
+  },
+  {
+    "caller_filename": "tools\\business_rules.py",
+    "caller_function": "extract_rules",
+    "caller_class": "BusinessRuleExtractor",
+    "callee_name": "keyword.lower",
+    "lineno": 25
+  },
+  {
+    "caller_filename": "tools\\business_rules.py",
+    "caller_function": "extract_rules",
+    "caller_class": "BusinessRuleExtractor",
+    "callee_name": "code.lower",
+    "lineno": 25
+  },
+  {
+    "caller_filename": "tools\\business_rules.py",
+    "caller_function": "extract_rules",
+    "caller_class": "BusinessRuleExtractor",
+    "callee_name": "candidates.append",
+    "lineno": 26
+  },
+  {
+    "caller_filename": "tools\\search_code.py",
+    "caller_function": "__init__",
+    "caller_class": "CodeSearcher",
+    "callee_name": "self._load_functions",
+    "lineno": 7
+  },
+  {
+    "caller_filename": "tools\\search_code.py",
+    "caller_function": "_load_functions",
+    "caller_class": "CodeSearcher",
+    "callee_name": "open",
+    "lineno": 11
+  },
+  {
+    "caller_filename": "tools\\search_code.py",
+    "caller_function": "_load_functions",
+    "caller_class": "CodeSearcher",
+    "callee_name": "json.load",
+    "lineno": 12
+  },
+  {
+    "caller_filename": "tools\\search_code.py",
+    "caller_function": "search_by_name",
+    "caller_class": "CodeSearcher",
+    "callee_name": "keyword.lower",
+    "lineno": 17
+  },
+  {
+    "caller_filename": "tools\\search_code.py",
+    "caller_function": "search_by_name",
+    "caller_class": "CodeSearcher",
+    "callee_name": "lower",
+    "lineno": 17
+  },
+  {
+    "caller_filename": "tools\\search_code.py",
+    "caller_function": "search_code_content",
+    "caller_class": "CodeSearcher",
+    "callee_name": "keyword.lower",
+    "lineno": 20
+  },
+  {
+    "caller_filename": "tools\\search_code.py",
+    "caller_function": "search_code_content",
+    "caller_class": "CodeSearcher",
+    "callee_name": "lower",
+    "lineno": 20
+  },
+  {
+    "caller_filename": "tools\\trace_workflow.py",
+    "caller_function": "__init__",
+    "caller_class": "WorkflowTracer",
+    "callee_name": "self._load_calls",
+    "lineno": 7
+  },
+  {
+    "caller_filename": "tools\\trace_workflow.py",
+    "caller_function": "_load_calls",
+    "caller_class": "WorkflowTracer",
+    "callee_name": "open",
+    "lineno": 11
+  },
+  {
+    "caller_filename": "tools\\trace_workflow.py",
+    "caller_function": "_load_calls",
+    "caller_class": "WorkflowTracer",
+    "callee_name": "json.load",
+    "lineno": 12
+  },
+  {
+    "caller_filename": "tools\\trace_workflow.py",
+    "caller_function": "trace_chain",
+    "caller_class": "WorkflowTracer",
+    "callee_name": "self.get_downstream_calls",
+    "lineno": 29
+  },
+  {
+    "caller_filename": "tools\\trace_workflow.py",
+    "caller_function": "trace_chain",
+    "caller_class": "WorkflowTracer",
+    "callee_name": "self.trace_chain",
+    "lineno": 34
+  }
+]

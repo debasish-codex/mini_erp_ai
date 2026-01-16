@@ -1,0 +1,556 @@
+[
+  {
+    "name": "run_analysis",
+    "filename": "app.py",
+    "lineno": 21,
+    "end_lineno": 41,
+    "scope": "global",
+    "args": [
+      "target_dir"
+    ],
+    "docstring": "",
+    "code_snippet": "def run_analysis(target_dir):\n    console.print(f\"[bold green]Starting Analysis on {target_dir}...[/bold green]\")\n    \n    # 1. AST Analysis\n    analyzer = CodebaseAnalyzer(target_dir)\n    analyzer.analyze()\n    console.print(\"[green]AST Analysis complete. JSONs generated.[/green]\")\n    \n    # 2. Chunking\n    chunker = SemanticChunker()\n    chunker.load_data()\n    chunks = chunker.create_chunks()\n    console.print(f\"[green]Created {len(chunks)} chunks.[/green]\")\n    \n    # 3. Vector Embedding\n    if chunks:\n        store = VectorStore()\n        store.create_index(chunks)\n        console.print(\"[green]Vector Index created and saved.[/green]\")\n    else:\n        console.print(\"[yellow]No chunks found. Skipping vector indexing.[/yellow]\")"
+  },
+  {
+    "name": "interactive_chat",
+    "filename": "app.py",
+    "lineno": 43,
+    "end_lineno": 62,
+    "scope": "global",
+    "args": [],
+    "docstring": "",
+    "code_snippet": "def interactive_chat():\n    console.print(Panel.fit(\"Welcome to Mini ERP AI Assistant\", style=\"bold blue\"))\n    engine = RAGQueryEngine()\n    \n    while True:\n        try:\n            question = console.input(\"\\n[bold cyan]You:[/bold cyan] \")\n            if question.lower() in [\"exit\", \"quit\"]:\n                break\n            \n            with console.status(\"[bold yellow]Thinking...[/bold yellow]\"):\n                answer = engine.query(question)\n            \n            console.print(\"\\n[bold purple]AI Assistant:[/bold purple]\")\n            console.print(Markdown(answer))\n            \n        except KeyboardInterrupt:\n            break\n        except Exception as e:\n            console.print(f\"[red]Error: {e}[/red]\")"
+  },
+  {
+    "name": "main",
+    "filename": "app.py",
+    "lineno": 64,
+    "end_lineno": 78,
+    "scope": "global",
+    "args": [],
+    "docstring": "",
+    "code_snippet": "def main():\n    parser = argparse.ArgumentParser(description=\"Mini ERP AI Code Intelligence\")\n    parser.add_argument(\"--analyze\", help=\"Path to codebase to analyze\", type=str)\n    parser.add_argument(\"--ask\", help=\"Ask a specific question\", type=str)\n    \n    args = parser.parse_args()\n    \n    if args.analyze:\n        run_analysis(args.analyze)\n    elif args.ask:\n        engine = RAGQueryEngine()\n        answer = engine.query(args.ask)\n        console.print(Markdown(answer))\n    else:\n        interactive_chat()"
+  },
+  {
+    "name": "__init__",
+    "filename": "analyzer\\analyzer.py",
+    "lineno": 24,
+    "end_lineno": 28,
+    "scope": "CodebaseAnalyzer",
+    "args": [
+      "self",
+      "root_dir"
+    ],
+    "docstring": "",
+    "code_snippet": "    def __init__(self, root_dir: str):\n        self.root_dir = Path(root_dir)\n        self.functions = []\n        self.classes = []\n        self.calls = []"
+  },
+  {
+    "name": "analyze",
+    "filename": "analyzer\\analyzer.py",
+    "lineno": 30,
+    "end_lineno": 43,
+    "scope": "CodebaseAnalyzer",
+    "args": [
+      "self"
+    ],
+    "docstring": "",
+    "code_snippet": "    def analyze(self):\n        logger.info(f\"Starting analysis of {self.root_dir}\")\n        \n        for root, dirs, files in os.walk(self.root_dir):\n            # Modify dirs in-place to skip excluded directories\n            dirs[:] = [d for d in dirs if d not in EXCLUDED_DIRS]\n            \n            for file in files:\n                if file.endswith(\".py\") and file not in EXCLUDED_FILES:\n                    file_path = Path(root) / file\n                    self._analyze_file(file_path)\n\n        self._save_results()\n        logger.info(\"Analysis complete.\")"
+  },
+  {
+    "name": "_analyze_file",
+    "filename": "analyzer\\analyzer.py",
+    "lineno": 45,
+    "end_lineno": 65,
+    "scope": "CodebaseAnalyzer",
+    "args": [
+      "self",
+      "file_path"
+    ],
+    "docstring": "",
+    "code_snippet": "    def _analyze_file(self, file_path: Path):\n        try:\n            with open(file_path, \"r\", encoding=\"utf-8\") as f:\n                source_code = f.read()\n            \n            tree = ast.parse(source_code)\n            rel_path = str(file_path.relative_to(self.root_dir))\n            \n            # Extract Definitions\n            extractor = SourceCodeExtractor(rel_path, source_code)\n            extractor.visit(tree)\n            self.functions.extend(extractor.functions)\n            self.classes.extend(extractor.classes)\n            \n            # Extract Relationships\n            relationship_extractor = CallExtractor(rel_path)\n            relationship_extractor.visit(tree)\n            self.calls.extend(relationship_extractor.calls)\n            \n        except Exception as e:\n            logger.error(f\"Error analyzing {file_path}: {e}\")"
+  },
+  {
+    "name": "_save_results",
+    "filename": "analyzer\\analyzer.py",
+    "lineno": 67,
+    "end_lineno": 77,
+    "scope": "CodebaseAnalyzer",
+    "args": [
+      "self"
+    ],
+    "docstring": "",
+    "code_snippet": "    def _save_results(self):\n        OUTPUT_DIR.mkdir(parents=True, exist_ok=True)\n        \n        with open(FUNCTIONS_FILE, \"w\", encoding=\"utf-8\") as f:\n            json.dump(self.functions, f, indent=2)\n            \n        with open(CLASSES_FILE, \"w\", encoding=\"utf-8\") as f:\n            json.dump(self.classes, f, indent=2)\n            \n        with open(CALLS_FILE, \"w\", encoding=\"utf-8\") as f:\n            json.dump(self.calls, f, indent=2)"
+  },
+  {
+    "name": "__init__",
+    "filename": "analyzer\\extractor.py",
+    "lineno": 5,
+    "end_lineno": 9,
+    "scope": "CodeExtractor",
+    "args": [
+      "self",
+      "filename"
+    ],
+    "docstring": "",
+    "code_snippet": "    def __init__(self, filename: str):\n        self.filename = filename\n        self.functions: List[Dict[str, Any]] = []\n        self.classes: List[Dict[str, Any]] = []\n        self.current_class = None"
+  },
+  {
+    "name": "visit_FunctionDef",
+    "filename": "analyzer\\extractor.py",
+    "lineno": 11,
+    "end_lineno": 35,
+    "scope": "CodeExtractor",
+    "args": [
+      "self",
+      "node"
+    ],
+    "docstring": "",
+    "code_snippet": "    def visit_FunctionDef(self, node: ast.FunctionDef):\n        # Determine scope (global or method)\n        scope = self.current_class if self.current_class else \"global\"\n        \n        # Get docstring\n        docstring = ast.get_docstring(node) or \"\"\n        \n        # Get arguments\n        args = [arg.arg for arg in node.args.args]\n        \n        func_info = {\n            \"name\": node.name,\n            \"filename\": self.filename,\n            \"lineno\": node.lineno,\n            \"end_lineno\": node.end_lineno,\n            \"scope\": scope,\n            \"args\": args,\n            \"docstring\": docstring,\n            \"code_snippet\": self._get_source_segment(node)\n        }\n        \n        self.functions.append(func_info)\n        \n        # Continue visiting children (for nested functions, etc.)\n        self.generic_visit(node)"
+  },
+  {
+    "name": "visit_ClassDef",
+    "filename": "analyzer\\extractor.py",
+    "lineno": 37,
+    "end_lineno": 57,
+    "scope": "CodeExtractor",
+    "args": [
+      "self",
+      "node"
+    ],
+    "docstring": "",
+    "code_snippet": "    def visit_ClassDef(self, node: ast.ClassDef):\n        prev_class = self.current_class\n        self.current_class = node.name\n        \n        docstring = ast.get_docstring(node) or \"\"\n        bases = [base.id for base in node.bases if isinstance(base, ast.Name)]\n        \n        class_info = {\n            \"name\": node.name,\n            \"filename\": self.filename,\n            \"lineno\": node.lineno,\n            \"end_lineno\": node.end_lineno,\n            \"bases\": bases,\n            \"docstring\": docstring,\n            \"code_snippet\": self._get_source_segment(node)\n        }\n        \n        self.classes.append(class_info)\n        \n        self.generic_visit(node)\n        self.current_class = prev_class"
+  },
+  {
+    "name": "_get_source_segment",
+    "filename": "analyzer\\extractor.py",
+    "lineno": 59,
+    "end_lineno": 64,
+    "scope": "CodeExtractor",
+    "args": [
+      "self",
+      "node"
+    ],
+    "docstring": "",
+    "code_snippet": "    def _get_source_segment(self, node):\n        # Placeholder: In a real implementation, we'd read the file lines\n        # But here we might not have the source loaded in the visitor easily \n        # unless we pass it. For now, we'll store line numbers and \n        # extraction will happen at the analyzer level or we pass source code to init.\n        return f\"{node.lineno}-{node.end_lineno}\" "
+  },
+  {
+    "name": "__init__",
+    "filename": "analyzer\\extractor.py",
+    "lineno": 67,
+    "end_lineno": 69,
+    "scope": "SourceCodeExtractor",
+    "args": [
+      "self",
+      "filename",
+      "source_code"
+    ],
+    "docstring": "",
+    "code_snippet": "    def __init__(self, filename: str, source_code: str):\n        super().__init__(filename)\n        self.source_code = source_code.splitlines()"
+  },
+  {
+    "name": "_get_source_segment",
+    "filename": "analyzer\\extractor.py",
+    "lineno": 71,
+    "end_lineno": 78,
+    "scope": "SourceCodeExtractor",
+    "args": [
+      "self",
+      "node"
+    ],
+    "docstring": "",
+    "code_snippet": "    def _get_source_segment(self, node):\n        try:\n            # Adjust for 0-based indexing\n            start = node.lineno - 1\n            end = node.end_lineno\n            return \"\\n\".join(self.source_code[start:end])\n        except Exception:\n            return \"\""
+  },
+  {
+    "name": "__init__",
+    "filename": "analyzer\\relationships.py",
+    "lineno": 5,
+    "end_lineno": 9,
+    "scope": "CallExtractor",
+    "args": [
+      "self",
+      "filename"
+    ],
+    "docstring": "",
+    "code_snippet": "    def __init__(self, filename: str):\n        self.filename = filename\n        self.calls: List[Dict[str, Any]] = []\n        self.current_function = \"global\"\n        self.current_class = None"
+  },
+  {
+    "name": "visit_FunctionDef",
+    "filename": "analyzer\\relationships.py",
+    "lineno": 11,
+    "end_lineno": 15,
+    "scope": "CallExtractor",
+    "args": [
+      "self",
+      "node"
+    ],
+    "docstring": "",
+    "code_snippet": "    def visit_FunctionDef(self, node: ast.FunctionDef):\n        prev_func = self.current_function\n        self.current_function = node.name\n        self.generic_visit(node)\n        self.current_function = prev_func"
+  },
+  {
+    "name": "visit_ClassDef",
+    "filename": "analyzer\\relationships.py",
+    "lineno": 17,
+    "end_lineno": 21,
+    "scope": "CallExtractor",
+    "args": [
+      "self",
+      "node"
+    ],
+    "docstring": "",
+    "code_snippet": "    def visit_ClassDef(self, node: ast.ClassDef):\n        prev_class = self.current_class\n        self.current_class = node.name\n        self.generic_visit(node)\n        self.current_class = prev_class"
+  },
+  {
+    "name": "visit_Call",
+    "filename": "analyzer\\relationships.py",
+    "lineno": 23,
+    "end_lineno": 36,
+    "scope": "CallExtractor",
+    "args": [
+      "self",
+      "node"
+    ],
+    "docstring": "",
+    "code_snippet": "    def visit_Call(self, node: ast.Call):\n        callee_name = self._get_callee_name(node.func)\n        \n        if callee_name:\n            call_info = {\n                \"caller_filename\": self.filename,\n                \"caller_function\": self.current_function,\n                \"caller_class\": self.current_class,\n                \"callee_name\": callee_name,\n                \"lineno\": node.lineno\n            }\n            self.calls.append(call_info)\n        \n        self.generic_visit(node)"
+  },
+  {
+    "name": "_get_callee_name",
+    "filename": "analyzer\\relationships.py",
+    "lineno": 38,
+    "end_lineno": 47,
+    "scope": "CallExtractor",
+    "args": [
+      "self",
+      "node"
+    ],
+    "docstring": "",
+    "code_snippet": "    def _get_callee_name(self, node):\n        if isinstance(node, ast.Name):\n            return node.id\n        elif isinstance(node, ast.Attribute):\n            # Capture obj.method\n            value_name = self._get_callee_name(node.value)\n            if value_name:\n                return f\"{value_name}.{node.attr}\"\n            return node.attr\n        return None"
+  },
+  {
+    "name": "__init__",
+    "filename": "rag\\chunker.py",
+    "lineno": 6,
+    "end_lineno": 7,
+    "scope": "SemanticChunker",
+    "args": [
+      "self"
+    ],
+    "docstring": "",
+    "code_snippet": "    def __init__(self):\n        self.chunks = []"
+  },
+  {
+    "name": "load_data",
+    "filename": "rag\\chunker.py",
+    "lineno": 9,
+    "end_lineno": 11,
+    "scope": "SemanticChunker",
+    "args": [
+      "self"
+    ],
+    "docstring": "",
+    "code_snippet": "    def load_data(self):\n        self.functions = self._load_json(FUNCTIONS_FILE)\n        self.classes = self._load_json(CLASSES_FILE)"
+  },
+  {
+    "name": "_load_json",
+    "filename": "rag\\chunker.py",
+    "lineno": 13,
+    "end_lineno": 18,
+    "scope": "SemanticChunker",
+    "args": [
+      "self",
+      "path"
+    ],
+    "docstring": "",
+    "code_snippet": "    def _load_json(self, path) -> List[Dict]:\n        try:\n            with open(path, \"r\", encoding=\"utf-8\") as f:\n                return json.load(f)\n        except FileNotFoundError:\n            return []"
+  },
+  {
+    "name": "create_chunks",
+    "filename": "rag\\chunker.py",
+    "lineno": 20,
+    "end_lineno": 63,
+    "scope": "SemanticChunker",
+    "args": [
+      "self"
+    ],
+    "docstring": "",
+    "code_snippet": "    def create_chunks(self) -> List[Dict[str, Any]]:\n        self.chunks = []\n        \n        # Chunk Functions\n        for func in self.functions:\n            text = (\n                f\"Function: {func['name']}\\n\"\n                f\"File: {func['filename']}\\n\"\n                f\"Scope: {func['scope']}\\n\"\n                f\"Docstring: {func['docstring']}\\n\"\n                f\"Code:\\n{func['code_snippet']}\"\n            )\n            self.chunks.append({\n                \"id\": f\"func_{func['filename']}_{func['name']}\",\n                \"text\": text,\n                \"metadata\": {\n                    \"type\": \"function\",\n                    \"name\": func['name'],\n                    \"filename\": func['filename'],\n                    \"lineno\": func['lineno']\n                }\n            })\n\n        # Chunk Classes\n        for cls in self.classes:\n            text = (\n                f\"Class: {cls['name']}\\n\"\n                f\"File: {cls['filename']}\\n\"\n                f\"Bases: {', '.join(cls['bases'])}\\n\"\n                f\"Docstring: {cls['docstring']}\\n\"\n                f\"Code:\\n{cls['code_snippet']}\"\n            )\n            self.chunks.append({\n                \"id\": f\"class_{cls['filename']}_{cls['name']}\",\n                \"text\": text,\n                \"metadata\": {\n                    \"type\": \"class\",\n                    \"name\": cls['name'],\n                    \"filename\": cls['filename'],\n                    \"lineno\": cls['lineno']\n                }\n            })\n            \n        return self.chunks"
+  },
+  {
+    "name": "__init__",
+    "filename": "rag\\rag_query.py",
+    "lineno": 14,
+    "end_lineno": 19,
+    "scope": "RAGQueryEngine",
+    "args": [
+      "self"
+    ],
+    "docstring": "",
+    "code_snippet": "    def __init__(self):\n        self.retriever = CodeRetriever()\n        if HAS_OPENAI and OPENAI_API_KEY:\n            self.client = OpenAI(api_key=OPENAI_API_KEY)\n        else:\n            self.client = None"
+  },
+  {
+    "name": "query",
+    "filename": "rag\\rag_query.py",
+    "lineno": 21,
+    "end_lineno": 54,
+    "scope": "RAGQueryEngine",
+    "args": [
+      "self",
+      "user_question"
+    ],
+    "docstring": "",
+    "code_snippet": "    def query(self, user_question: str) -> str:\n        # 1. Retrieve relevant code\n        context_chunks = self.retriever.retrieve(user_question, k=3)\n        \n        # 2. Construct Prompt\n        context_text = \"\\n\\n\".join(\n            [f\"--- Snippet from {c['metadata']['filename']} ---\\n{c['text']}\" for c in context_chunks]\n        )\n        \n        system_prompt = (\n            \"You are an expert Python AI assistant for an ERP codebase. \"\n            \"Use the provided code context to answer the user's question accurately. \"\n            \"Cite filenames and function names. \"\n            \"If the context doesn't contain the answer, say you don't know.\"\n        )\n        \n        user_prompt = f\"Context:\\n{context_text}\\n\\nQuestion: {user_question}\"\n\n        # 3. Call LLM\n        if self.client:\n            try:\n                response = self.client.chat.completions.create(\n                    model=OPENAI_MODEL,\n                    messages=[\n                        {\"role\": \"system\", \"content\": system_prompt},\n                        {\"role\": \"user\", \"content\": user_prompt}\n                    ],\n                    temperature=0.1\n                )\n                return response.choices[0].message.content\n            except Exception as e:\n                return f\"Error calling OpenAI: {e}\"\n        else:\n            return self._mock_llm_response(user_question, context_chunks)"
+  },
+  {
+    "name": "_mock_llm_response",
+    "filename": "rag\\rag_query.py",
+    "lineno": 56,
+    "end_lineno": 74,
+    "scope": "RAGQueryEngine",
+    "args": [
+      "self",
+      "question",
+      "chunks"
+    ],
+    "docstring": "Fallback for when no API key is provided.",
+    "code_snippet": "    def _mock_llm_response(self, question: str, chunks: List[Dict]) -> str:\n        \"\"\"Fallback for when no API key is provided.\"\"\"\n        response = [\n            f\"**[MOCK LLM RESPONSE]** (Set OPENAI_API_KEY to get real answers)\",\n            f\"Based on the retrieved code, here is the analysis for: '{question}'\",\n            \"\",\n            \"**Relevant Code Found:**\"\n        ]\n        \n        for chunk in chunks:\n            meta = chunk['metadata']\n            response.append(f\"- **{meta['name']}** in `{meta['filename']}`\")\n            \n        response.append(\"\")\n        response.append(\"**Explanation:**\")\n        response.append(\"The retrieved snippets contain logic that appears relevant to your query.\")\n        response.append(\"For example, the function above handles specific logic related to the domain.\")\n        \n        return \"\\n\".join(response)"
+  },
+  {
+    "name": "__init__",
+    "filename": "rag\\retriever.py",
+    "lineno": 5,
+    "end_lineno": 9,
+    "scope": "CodeRetriever",
+    "args": [
+      "self"
+    ],
+    "docstring": "",
+    "code_snippet": "    def __init__(self):\n        self.vector_store = VectorStore()\n        if not self.vector_store.load():\n            # If not loaded, we might need to index first, but for now just warn\n            print(\"Warning: Vector store not found. Please run analysis first.\")"
+  },
+  {
+    "name": "retrieve",
+    "filename": "rag\\retriever.py",
+    "lineno": 11,
+    "end_lineno": 12,
+    "scope": "CodeRetriever",
+    "args": [
+      "self",
+      "query",
+      "k"
+    ],
+    "docstring": "",
+    "code_snippet": "    def retrieve(self, query: str, k: int = 5) -> List[Dict[str, Any]]:\n        return self.vector_store.search(query, k=k)"
+  },
+  {
+    "name": "__init__",
+    "filename": "rag\\vector_store.py",
+    "lineno": 13,
+    "end_lineno": 19,
+    "scope": "VectorStore",
+    "args": [
+      "self"
+    ],
+    "docstring": "",
+    "code_snippet": "    def __init__(self):\n        self.model = SentenceTransformer(EMBEDDING_MODEL_NAME)\n        self.index = None\n        self.metadata = []\n        \n        if not VECTOR_DB_DIR.exists():\n            VECTOR_DB_DIR.mkdir(parents=True)"
+  },
+  {
+    "name": "create_index",
+    "filename": "rag\\vector_store.py",
+    "lineno": 21,
+    "end_lineno": 31,
+    "scope": "VectorStore",
+    "args": [
+      "self",
+      "chunks"
+    ],
+    "docstring": "",
+    "code_snippet": "    def create_index(self, chunks: List[Dict[str, Any]]):\n        texts = [chunk[\"text\"] for chunk in chunks]\n        self.metadata = [chunk for chunk in chunks] # Store full chunk info as metadata\n        \n        embeddings = self.model.encode(texts)\n        dimension = embeddings.shape[1]\n        \n        self.index = faiss.IndexFlatL2(dimension)\n        self.index.add(np.array(embeddings).astype('float32'))\n        \n        self.save()"
+  },
+  {
+    "name": "save",
+    "filename": "rag\\vector_store.py",
+    "lineno": 33,
+    "end_lineno": 36,
+    "scope": "VectorStore",
+    "args": [
+      "self"
+    ],
+    "docstring": "",
+    "code_snippet": "    def save(self):\n        faiss.write_index(self.index, str(FAISS_INDEX_FILE))\n        with open(METADATA_FILE, \"wb\") as f:\n            pickle.dump(self.metadata, f)"
+  },
+  {
+    "name": "load",
+    "filename": "rag\\vector_store.py",
+    "lineno": 38,
+    "end_lineno": 44,
+    "scope": "VectorStore",
+    "args": [
+      "self"
+    ],
+    "docstring": "",
+    "code_snippet": "    def load(self):\n        if FAISS_INDEX_FILE.exists() and METADATA_FILE.exists():\n            self.index = faiss.read_index(str(FAISS_INDEX_FILE))\n            with open(METADATA_FILE, \"rb\") as f:\n                self.metadata = pickle.load(f)\n            return True\n        return False"
+  },
+  {
+    "name": "search",
+    "filename": "rag\\vector_store.py",
+    "lineno": 46,
+    "end_lineno": 60,
+    "scope": "VectorStore",
+    "args": [
+      "self",
+      "query",
+      "k"
+    ],
+    "docstring": "",
+    "code_snippet": "    def search(self, query: str, k: int = 5) -> List[Dict[str, Any]]:\n        if not self.index:\n            raise Exception(\"Index not loaded. Call load() or create_index() first.\")\n            \n        query_vector = self.model.encode([query])\n        distances, indices = self.index.search(np.array(query_vector).astype('float32'), k)\n        \n        results = []\n        for i, idx in enumerate(indices[0]):\n            if idx < len(self.metadata) and idx >= 0:\n                result = self.metadata[idx].copy()\n                result[\"score\"] = float(distances[0][i])\n                results.append(result)\n                \n        return results"
+  },
+  {
+    "name": "__init__",
+    "filename": "tools\\business_rules.py",
+    "lineno": 6,
+    "end_lineno": 7,
+    "scope": "BusinessRuleExtractor",
+    "args": [
+      "self"
+    ],
+    "docstring": "",
+    "code_snippet": "    def __init__(self):\n        self.functions = self._load_functions()"
+  },
+  {
+    "name": "_load_functions",
+    "filename": "tools\\business_rules.py",
+    "lineno": 9,
+    "end_lineno": 14,
+    "scope": "BusinessRuleExtractor",
+    "args": [
+      "self"
+    ],
+    "docstring": "",
+    "code_snippet": "    def _load_functions(self):\n        try:\n            with open(FUNCTIONS_FILE, \"r\", encoding=\"utf-8\") as f:\n                return json.load(f)\n        except FileNotFoundError:\n            return []"
+  },
+  {
+    "name": "extract_rules",
+    "filename": "tools\\business_rules.py",
+    "lineno": 16,
+    "end_lineno": 31,
+    "scope": "BusinessRuleExtractor",
+    "args": [
+      "self",
+      "keyword"
+    ],
+    "docstring": "Heuristic: Find functions containing keywords and 'if' statements \nsuggesting business logic.",
+    "code_snippet": "    def extract_rules(self, keyword: str = \"tax\") -> List[Dict]:\n        \"\"\"\n        Heuristic: Find functions containing keywords and 'if' statements \n        suggesting business logic.\n        \"\"\"\n        candidates = []\n        for func in self.functions:\n            code = func['code_snippet']\n            # Simple heuristic: contains keyword AND 'if' or 'return'\n            if keyword.lower() in code.lower() and (\"if \" in code or \"return \" in code):\n                candidates.append({\n                    \"function\": func['name'],\n                    \"filename\": func['filename'],\n                    \"preview\": code[:200] + \"...\"\n                })\n        return candidates"
+  },
+  {
+    "name": "__init__",
+    "filename": "tools\\search_code.py",
+    "lineno": 6,
+    "end_lineno": 7,
+    "scope": "CodeSearcher",
+    "args": [
+      "self"
+    ],
+    "docstring": "",
+    "code_snippet": "    def __init__(self):\n        self.functions = self._load_functions()"
+  },
+  {
+    "name": "_load_functions",
+    "filename": "tools\\search_code.py",
+    "lineno": 9,
+    "end_lineno": 14,
+    "scope": "CodeSearcher",
+    "args": [
+      "self"
+    ],
+    "docstring": "",
+    "code_snippet": "    def _load_functions(self):\n        try:\n            with open(FUNCTIONS_FILE, \"r\", encoding=\"utf-8\") as f:\n                return json.load(f)\n        except FileNotFoundError:\n            return []"
+  },
+  {
+    "name": "search_by_name",
+    "filename": "tools\\search_code.py",
+    "lineno": 16,
+    "end_lineno": 17,
+    "scope": "CodeSearcher",
+    "args": [
+      "self",
+      "keyword"
+    ],
+    "docstring": "",
+    "code_snippet": "    def search_by_name(self, keyword: str) -> List[Dict]:\n        return [f for f in self.functions if keyword.lower() in f['name'].lower()]"
+  },
+  {
+    "name": "search_code_content",
+    "filename": "tools\\search_code.py",
+    "lineno": 19,
+    "end_lineno": 20,
+    "scope": "CodeSearcher",
+    "args": [
+      "self",
+      "keyword"
+    ],
+    "docstring": "",
+    "code_snippet": "    def search_code_content(self, keyword: str) -> List[Dict]:\n        return [f for f in self.functions if keyword.lower() in f['code_snippet'].lower()]"
+  },
+  {
+    "name": "__init__",
+    "filename": "tools\\trace_workflow.py",
+    "lineno": 6,
+    "end_lineno": 7,
+    "scope": "WorkflowTracer",
+    "args": [
+      "self"
+    ],
+    "docstring": "",
+    "code_snippet": "    def __init__(self):\n        self.calls = self._load_calls()"
+  },
+  {
+    "name": "_load_calls",
+    "filename": "tools\\trace_workflow.py",
+    "lineno": 9,
+    "end_lineno": 14,
+    "scope": "WorkflowTracer",
+    "args": [
+      "self"
+    ],
+    "docstring": "",
+    "code_snippet": "    def _load_calls(self):\n        try:\n            with open(CALLS_FILE, \"r\", encoding=\"utf-8\") as f:\n                return json.load(f)\n        except FileNotFoundError:\n            return []"
+  },
+  {
+    "name": "get_downstream_calls",
+    "filename": "tools\\trace_workflow.py",
+    "lineno": 16,
+    "end_lineno": 18,
+    "scope": "WorkflowTracer",
+    "args": [
+      "self",
+      "function_name"
+    ],
+    "docstring": "Find what this function calls.",
+    "code_snippet": "    def get_downstream_calls(self, function_name: str) -> List[Dict]:\n        \"\"\"Find what this function calls.\"\"\"\n        return [c for c in self.calls if c['caller_function'] == function_name]"
+  },
+  {
+    "name": "get_upstream_callers",
+    "filename": "tools\\trace_workflow.py",
+    "lineno": 20,
+    "end_lineno": 22,
+    "scope": "WorkflowTracer",
+    "args": [
+      "self",
+      "function_name"
+    ],
+    "docstring": "Find what calls this function.",
+    "code_snippet": "    def get_upstream_callers(self, function_name: str) -> List[Dict]:\n        \"\"\"Find what calls this function.\"\"\"\n        return [c for c in self.calls if c['callee_name'] == function_name]"
+  },
+  {
+    "name": "trace_chain",
+    "filename": "tools\\trace_workflow.py",
+    "lineno": 24,
+    "end_lineno": 36,
+    "scope": "WorkflowTracer",
+    "args": [
+      "self",
+      "start_function",
+      "depth"
+    ],
+    "docstring": "Recursive trace.",
+    "code_snippet": "    def trace_chain(self, start_function: str, depth: int = 3) -> Dict:\n        \"\"\"Recursive trace.\"\"\"\n        if depth == 0:\n            return {}\n        \n        calls = self.get_downstream_calls(start_function)\n        chain = {}\n        \n        for call in calls:\n            callee = call['callee_name']\n            chain[callee] = self.trace_chain(callee, depth - 1)\n            \n        return chain"
+  }
+]
